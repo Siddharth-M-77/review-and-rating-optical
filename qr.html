@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR poster | Maddheshiya Chasma Ghar</title>
+<style>
+  /* --u is one poster millimetre. It shrinks on small screens and is exact in print. */
+  :root { --u: calc(min(100vw - 24px, 148mm) / 148); --board: #0b3b45; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #e9f1f2; color: #12292e; font: 1rem/1.6 system-ui, -apple-system, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; }
+  .controls { max-width: 560px; margin: 0 auto; padding: 20px 12px; }
+  h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 12px; }
+  label { font-weight: 700; }
+  input { width: 100%; font: inherit; padding: 12px; margin: 6px 0 10px; border: 1.5px solid #6c868b; border-radius: 10px; }
+  button { font: inherit; font-weight: 700; min-height: 48px; padding: 10px 18px; border: 2px solid var(--board); border-radius: 10px; background: #fff; color: var(--board); cursor: pointer; }
+  button.primary { background: var(--board); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #1769d2; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  #message { min-height: 1.6em; margin: 10px 0; font-weight: 600; }
+  #message.error { color: #9c2318; }
+
+  .poster {
+    width: calc(148 * var(--u)); height: calc(209 * var(--u)); margin: 0 auto 24px; padding: calc(8 * var(--u));
+    background: #fff; color: #000; text-align: center; overflow: hidden;
+  }
+  .frame { height: 100%; border: calc(1.2 * var(--u)) solid var(--board); border-radius: calc(5 * var(--u)); padding: calc(6 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .poster p { margin: 0; line-height: 1.35; }
+  .poster .name-hi { font-size: calc(12 * var(--u)); font-weight: 800; color: var(--board); }
+  .poster .name-en { font-size: calc(6.4 * var(--u)); font-weight: 700; }
+  .poster img { display: block; width: calc(96 * var(--u)); height: calc(96 * var(--u)); }
+  .poster .ask-hi { font-size: calc(6.4 * var(--u)); font-weight: 700; }
+  .poster .ask-en { font-size: calc(5.4 * var(--u)); font-weight: 600; }
+  .poster .small { font-size: calc(3.2 * var(--u)); overflow-wrap: anywhere; }
+
+  @page { size: A5 portrait; margin: 0; }
+  @media print {
+    :root { --u: 1mm; }
+    body { background: #fff; }
+    .controls { display: none; }
+    .poster { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <form class="controls" id="form" novalidate>
+    <h1>Make your QR poster</h1>
+    <label for="url">Web address of your hosted review page</label>
+    <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-site.netlify.app/">
+    <div class="row">
+      <button class="primary" id="generate" type="submit">Generate QR</button>
+      <button id="download" type="button" disabled>Download PNG</button>
+      <button id="print" type="button" disabled>Print A5 poster</button>
+    </div>
+    <p id="message" role="status"></p>
+  </form>
+
+  <section class="poster" id="poster" aria-label="Poster preview" hidden>
+    <div class="frame">
+      <div>
+        <p class="name-hi" id="name-hi" lang="hi"></p>
+        <p class="name-en" id="name-en"></p>
+      </div>
+      <img id="qr" alt="QR code that opens the review page">
+      <div>
+        <p class="ask-hi" id="ask-hi" lang="hi"></p>
+        <p class="ask-en" id="ask-en"></p>
+      </div>
+      <div>
+        <p class="small" id="poster-url"></p>
+        <p class="small" id="poster-address"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* ===== EDIT SHOP DETAILS HERE ===== */
+const CONFIG = {
+  pageUrl: "", // Optional: save your hosted page address here
+  shopHindi: "मद्धेशिया चश्मा घर",
+  shopEnglish: "Maddheshiya Chasma Ghar",
+  address: "Banjariya Road, Baghauli, Balushasan, Uttar Pradesh 272175",
+  askHindi: "अपना सच्चा अनुभव साझा करने के लिए स्कैन करें",
+  askEnglish: "Scan to share your honest experience",
+  fileName: "maddheshiya-chasma-ghar-qr.png",
+  // Same pinned file on two CDNs. The hash blocks a changed or damaged copy.
+  libraries: [
+    "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js",
+    "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"
+  ],
+  libraryHash: "sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"
+};
+
+const $ = (id) => document.getElementById(id);
+let canvas = null;
+
+function showMessage(text, isError = false) {
+  $("message").textContent = text;
+  $("message").classList.toggle("error", isError);
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const timer = setTimeout(() => { script.remove(); reject(new Error("Timed out")); }, 12000);
+    script.onload = () => { clearTimeout(timer); resolve(); };
+    script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("Failed to load")); };
+    Object.assign(script, { src, integrity: CONFIG.libraryHash, crossOrigin: "anonymous" });
+    document.head.append(script);
+  });
+}
+
+async function loadLibrary() {
+  for (const src of CONFIG.libraries) {
+    if (window.qrcode) return true;
+    try { await loadScript(src); } catch (error) { /* Try the next CDN. */ }
+  }
+  return Boolean(window.qrcode);
+}
+
+// Returns { url } or { error } so every problem has a clear message.
+function checkUrl(value) {
+  let url;
+  try { url = new URL(value.trim()); } catch (error) { return { error: "Enter the full address, starting with https://" }; }
+  if (url.protocol !== "https:") return { error: "The address must start with https://. Copying does not work reliably without it." };
+  if (/^(localhost|127\.|10\.|192\.168\.|\[)/.test(url.hostname) || !url.hostname.includes(".")) return { error: "This address only works on your own network. Host the page first." };
+  if (/(^|\.)(g\.page|goo\.gl|google\.[a-z.]+)$/.test(url.hostname)) return { error: "This is the Google link, so customers would skip your review page. Enter your own hosted page address, such as https://your-site.netlify.app/" };
+  if (/\/qr(\.html)?$/.test(url.pathname)) return { error: "This is the poster page. Enter the address of the review page (index.html)." };
+  if (url.href.length > 300) return { error: "This address is too long to scan reliably. Use a shorter one." };
+  return { url: url.href };
+}
+
+function drawQr(text) {
+  const qr = window.qrcode(0, "M"); // 0 picks the smallest size that fits
+  qr.addData(text);
+  qr.make();
+  const quiet = 4; // Blank modules on every side, as the QR standard requires
+  const modules = qr.getModuleCount();
+  const scale = Math.ceil(1200 / (modules + quiet * 2)); // Whole pixels keep the edges sharp
+  const result = document.createElement("canvas");
+  result.width = result.height = (modules + quiet * 2) * scale;
+  const context = result.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, result.width, result.height);
+  context.fillStyle = "#000";
+  for (let row = 0; row < modules; row += 1) {
+    for (let column = 0; column < modules; column += 1) {
+      if (qr.isDark(row, column)) context.fillRect((column + quiet) * scale, (row + quiet) * scale, scale, scale);
+    }
+  }
+  return result;
+}
+
+function setReady(ready) {
+  $("download").disabled = $("print").disabled = !ready;
+  $("poster").hidden = !ready;
+}
+
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  setReady(false);
+  const checked = checkUrl($("url").value);
+  if (checked.error) return showMessage(checked.error, true);
+  $("generate").disabled = $("url").disabled = true;
+  showMessage("Generating...");
+  try {
+    if (!(await loadLibrary())) {
+      showMessage("The QR library could not load. Check your internet connection, turn off any ad blocker, then tap Generate QR again.", true);
+      return;
+    }
+    canvas = drawQr(checked.url);
+    $("qr").src = canvas.toDataURL("image/png");
+    await $("qr").decode();
+    $("poster-url").textContent = checked.url;
+    setReady(true);
+    showMessage("Ready. Scan the code below with your phone before you print.");
+  } catch (error) {
+    showMessage("The QR could not be created. Check the address and try again.", true);
+  } finally {
+    $("generate").disabled = $("url").disabled = false;
+  }
+});
+
+// A changed address must never be printed with the old QR.
+$("url").addEventListener("input", () => { setReady(false); showMessage(""); });
+
+$("download").addEventListener("click", () => {
+  canvas.toBlob((blob) => {
+    if (!blob) return showMessage("Download failed. Press and hold the QR to save it.", true);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = CONFIG.fileName;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  }, "image/png");
+});
+$("print").addEventListener("click", () => window.print());
+
+$("name-hi").textContent = CONFIG.shopHindi;
+$("name-en").textContent = CONFIG.shopEnglish;
+$("ask-hi").textContent = CONFIG.askHindi;
+$("ask-en").textContent = CONFIG.askEnglish;
+$("poster-address").textContent = CONFIG.address;
+// When this file is hosted next to index.html, fill in the address automatically.
+$("url").value = CONFIG.pageUrl || (location.protocol === "https:" ? new URL("./", location.href).href : "");
+</script>
+</body>
+</html>

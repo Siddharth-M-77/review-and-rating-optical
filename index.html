@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3b45">
+<meta name="description" content="Share your honest experience of Maddheshiya Chasma Ghar on Google.">
+<title>Maddheshiya Chasma Ghar | Share your experience</title>
+<style>
+  :root {
+    --board: #0b3b45; --ink: #12292e; --muted: #4a6167; --line: #b9cacd;
+    --page: #e9f1f2; --card: #fff; --star: #f5ae14; --tint: #d8ecef; --alert: #9c2318;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 1rem/1.6 system-ui, -apple-system, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  header { background: var(--board); color: #fff; text-align: center; padding: 18px 16px 58px; }
+  header svg { width: 84px; height: 32px; display: block; margin: 0 auto 4px; }
+  h1 { margin: 0; line-height: 1.35; font-size: 1.85rem; color: #ffd163; }
+  h1 span { display: block; font-size: 1.05rem; font-weight: 600; color: #fff; }
+  main { max-width: 540px; margin: -42px auto 0; padding: 0 12px; }
+  .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  h2, legend { font-size: 1.1rem; font-weight: 700; line-height: 1.45; margin: 0; padding: 0; }
+  fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
+  .intro { margin: 0 0 16px; font-weight: 600; }
+  .own { margin-bottom: 20px; }
+  .hint { color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Native radios and checkboxes stay in the page for keyboard and screen reader users. */
+  .option { position: relative; display: inline-flex; }
+  .option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .option input:focus-visible + span, a:focus-visible, button:focus-visible, textarea:focus-visible, h2:focus-visible {
+    outline: 3px solid #1769d2; outline-offset: 2px;
+  }
+
+  .languages { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 16px; }
+  .languages span { width: 100%; text-align: center; padding: 9px 4px; border-radius: 9px; font-weight: 600; }
+  .languages input:checked + span { background: var(--board); color: #fff; }
+
+  .rating { text-align: center; margin: 0; }
+  .rating legend { width: 100%; }
+  .stars { display: flex; justify-content: center; margin-top: 8px; }
+  .stars .option { flex: 0 1 62px; }
+  .stars span { width: 100%; border-radius: 10px; padding: 5px; }
+  .stars svg { display: block; width: 100%; fill: #fff; stroke: #5b7378; stroke-width: 1.4; stroke-linejoin: round; }
+  .stars .on svg { fill: var(--star); stroke: #8a5c00; }
+  #rating-word { min-height: 1.6em; margin: 2px 0 6px; font-weight: 700; }
+  .skip { display: block; text-align: center; padding: 10px 4px; }
+  a { color: #0a5870; font-weight: 600; text-underline-offset: 3px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips span { border: 1.5px solid var(--line); border-radius: 22px; padding: 9px 14px; line-height: 1.4; }
+  .chips input:checked + span { background: var(--tint); border-color: var(--board); font-weight: 600; }
+  .chips input:checked + span::before { content: "\2713\00a0"; }
+  .chips input:disabled + span { opacity: .5; }
+
+  textarea { width: 100%; font: inherit; color: inherit; border: 1.5px solid #6c868b; border-radius: 10px; padding: 12px; margin-top: 10px; resize: vertical; background: #fff; }
+  .button { display: block; width: 100%; min-height: 52px; font: inherit; font-weight: 700; text-align: center; text-decoration: none; border-radius: 12px; border: 2px solid var(--board); padding: 11px 14px; cursor: pointer; }
+  .primary { background: var(--board); color: #fff; }
+  .secondary { background: #fff; color: var(--board); }
+  .steps { margin: 16px 0; padding: 12px 14px 12px 34px; background: #fff3d3; border-radius: 10px; }
+  .steps li { padding-left: 2px; }
+  .error { color: var(--alert); font-weight: 600; margin: 0 0 10px; }
+  .result { margin-top: 14px; border: 2px solid var(--board); border-radius: 12px; padding: 14px; }
+  .result p { margin: 0 0 12px; }
+  .result .skip { padding-bottom: 0; }
+  footer { max-width: 540px; margin: 0 auto; padding: 8px 20px 32px; text-align: center; color: var(--muted); font-size: .92rem; }
+  footer p { margin: 0 0 4px; }
+  footer a { display: inline-block; padding: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 84 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="25" cy="17" r="12"/><circle cx="59" cy="17" r="12"/><path d="M37 15q5-5 10 0M13 14 3 9M71 14l10-5"/></svg>
+  <h1><b id="shop-hi" lang="hi"></b><span id="shop-en" lang="en"></span></h1>
+</header>
+
+<main>
+  <noscript><p class="card"><a href="https://g.page/r/CZ6WBNdX7oW4EBM/review">Write your review on Google</a></p></noscript>
+
+  <section class="card">
+    <fieldset class="languages">
+      <legend class="visually-hidden">भाषा / Language</legend>
+      <label class="option"><input type="radio" name="language" value="hi"><span lang="hi">हिन्दी</span></label>
+      <label class="option"><input type="radio" name="language" value="hinglish"><span lang="hi-Latn">Hinglish</span></label>
+      <label class="option"><input type="radio" name="language" value="en"><span lang="en">English</span></label>
+    </fieldset>
+    <fieldset class="rating">
+      <legend data-t="rateTitle"></legend>
+      <div class="stars" id="stars"></div>
+      <p id="rating-word" aria-live="polite"></p>
+    </fieldset>
+    <a class="skip" id="skip-link" target="_blank" rel="noopener" data-t="skip"></a>
+  </section>
+
+  <section class="card" id="draft-card" aria-labelledby="draft-title" hidden>
+    <h2 id="draft-title" tabindex="-1" data-t="draftTitle"></h2>
+    <p class="hint" id="draft-note" data-t="draftNote"></p>
+    <textarea id="draft" rows="7" aria-labelledby="draft-title" aria-describedby="draft-note"></textarea>
+    <p class="hint" id="stale-note" role="status"></p>
+    <button class="button secondary" id="another" type="button" data-t="another"></button>
+    <ol class="steps" id="steps"></ol>
+    <p class="error" id="copy-error" role="alert"></p>
+    <button class="button primary" id="copy-open" type="button" data-t="copyOpen"></button>
+    <div class="result" id="result" hidden>
+      <p id="result-text" role="status"></p>
+      <!-- Same-tab link: this also works where pop-ups are blocked. -->
+      <a class="button primary" id="open-link" data-t="openGoogle"></a>
+      <a class="skip" id="profile-link" data-t="openProfile"></a>
+    </div>
+  </section>
+
+  <form class="card" id="details" hidden novalidate>
+    <p class="intro" data-t="detailsIntro"></p>
+    <div class="own">
+      <label for="own-words"><strong data-t="ownTitle"></strong></label>
+      <p class="hint" id="own-hint" data-t="ownHint"></p>
+      <textarea id="own-words" rows="2" maxlength="400" aria-describedby="own-hint"></textarea>
+    </div>
+    <fieldset>
+      <legend data-t="serviceTitle"></legend>
+      <p class="hint" data-t="serviceHint"></p>
+      <div class="chips" id="services"></div>
+    </fieldset>
+    <fieldset>
+      <legend data-t="goodTitle"></legend>
+      <div class="chips" id="good"></div>
+    </fieldset>
+    <button class="button primary" type="submit" data-t="showDraft"></button>
+  </form>
+</main>
+
+<footer>
+  <p id="address"></p>
+  <p id="hours"></p>
+  <a id="phone"></a>
+  <a id="instagram" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+<script>
+"use strict";
+
+/* ===== EDIT SHOP DETAILS HERE =====
+   Service text has two forms per language: [button label, wording inside a sentence].
+   If you change reviewLink, also change the link inside <noscript> above. */
+const CONFIG = {
+  shop: { hi: "मद्धेशिया चश्मा घर", hinglish: "Maddheshiya Chasma Ghar", en: "Maddheshiya Chasma Ghar" },
+  area: { hi: "बघौली", hinglish: "Baghauli", en: "Baghauli" },
+  address: "Banjariya Road, Baghauli, Balushasan, Uttar Pradesh 272175",
+  phone: "8858869715",
+  hours: { hi: "रोज़ सुबह 10 से रात 9 बजे तक", hinglish: "Roz subah 10 se raat 9 baje tak", en: "Open daily, 10 AM to 9 PM" },
+  instagram: "https://www.instagram.com/maddheshiya_chasma_ghar/",
+  reviewLink: "https://g.page/r/CZ6WBNdX7oW4EBM/review",
+  profileLink: "https://www.google.com/maps?cid=13296295535918225054",
+  defaultLanguage: "hi", // "hi", "hinglish" or "en"
+  maxServices: 3,        // Keeps the draft natural instead of a list of keywords
+  services: [
+    { hi: ["चश्मे की फिटिंग", "चश्मे की फिटिंग"], hinglish: ["Chashme ki fitting", "chashme ki fitting"], en: ["Glasses fitting", "glasses fitting"] },
+    { hi: ["चश्मे की मरम्मत", "चश्मे की मरम्मत"], hinglish: ["Chashma repair", "chashma repair"], en: ["Glasses repair", "glasses repair"] },
+    { hi: ["लेंस बदलवाना", "लेंस बदलवाने"], hinglish: ["Lens badalwana", "lens badalwane"], en: ["Lens replacement", "lens replacement"] },
+    { hi: ["कंप्यूटर से आँखों की जाँच", "कंप्यूटर से आँखों की जाँच"], hinglish: ["Computer se aankhon ki jaanch", "computer se aankhon ki jaanch"], en: ["Computerised eye check-up", "a computerised eye check-up"] },
+    { hi: ["नंबर वाला चश्मा", "नंबर वाले चश्मे"], hinglish: ["Number wala chashma", "number wale chashme"], en: ["Prescription eyeglasses", "prescription eyeglasses"] },
+    { hi: ["सिंगल विज़न लेंस", "सिंगल विज़न लेंस"], hinglish: ["Single vision lens", "single vision lens"], en: ["Single vision lenses", "single vision lenses"] },
+    { hi: ["प्रोग्रेसिव लेंस", "प्रोग्रेसिव लेंस"], hinglish: ["Progressive lens", "progressive lens"], en: ["Progressive lenses", "progressive lenses"] },
+    { hi: ["ब्लू-कट लेंस", "ब्लू-कट लेंस"], hinglish: ["Blue-cut lens", "blue-cut lens"], en: ["Blue-cut lenses", "blue-cut lenses"] },
+    { hi: ["एंटी-ग्लेयर लेंस", "एंटी-ग्लेयर लेंस"], hinglish: ["Anti-glare lens", "anti-glare lens"], en: ["Anti-glare lenses", "anti-glare lenses"] },
+    { hi: ["धूप का चश्मा", "धूप के चश्मे"], hinglish: ["Sunglasses", "sunglasses"], en: ["Sunglasses", "sunglasses"] }
+  ],
+  // Points for "What went well?". Each has: [button label, wording in a list, everyday sentence].
+  aspects: [
+    {
+      hi: ["फ्रेम के विकल्प", "फ्रेम के विकल्पों", "फ्रेम के अच्छे विकल्प मिले"],
+      hinglish: ["Frame ke options", "frame ke options", "frame ke achhe options mile"],
+      en: ["Frame choice", "frame choice", "there was a good choice of frames"]
+    },
+    {
+      hi: ["लेंस की क्वालिटी", "लेंस की क्वालिटी", "लेंस की क्वालिटी अच्छी लगी"],
+      hinglish: ["Lens quality", "lens quality", "lens ki quality achhi lagi"],
+      en: ["Lens quality", "lens quality", "the lens quality is good"]
+    },
+    {
+      hi: ["फिटिंग", "फिटिंग", "फिटिंग अच्छी लगी"],
+      hinglish: ["Fitting", "fitting", "fitting achhi lagi"],
+      en: ["Fitting", "fitting", "the fitting is good"]
+    },
+    {
+      hi: ["स्टाफ का व्यवहार", "स्टाफ के व्यवहार", "स्टाफ का व्यवहार अच्छा था"],
+      hinglish: ["Staff ka behaviour", "staff ke behaviour", "staff ka behaviour achha tha"],
+      en: ["Staff behaviour", "staff behaviour", "the staff behaved well"]
+    },
+    {
+      hi: ["कीमत", "कीमत", "कीमत ठीक लगी"],
+      hinglish: ["Price", "price", "price theek laga"],
+      en: ["Price", "price", "the price felt fair"]
+    },
+    {
+      hi: ["इंतज़ार का समय", "इंतज़ार के समय", "ज़्यादा इंतज़ार नहीं करना पड़ा"],
+      hinglish: ["Waiting time", "waiting time", "zyada wait nahi karna pada"],
+      en: ["Waiting time", "waiting time", "I did not have to wait long"]
+    }
+  ]
+};
+
+/* ===== SCREEN TEXT ===== */
+const TEXT = {
+  hi: {
+    rateTitle: "आपका अनुभव कैसा रहा?", ratings: ["बहुत खराब", "खराब", "ठीक-ठाक", "अच्छा", "बहुत अच्छा"], star: "स्टार",
+    skip: "इसे छोड़ें और सीधे Google पर लिखें",
+    serviceTitle: "आपने कौन सी सेवा ली?", serviceHint: "वैकल्पिक, ज़्यादा से ज़्यादा {n} चुनें",
+    goodTitle: "क्या अच्छा रहा? (वैकल्पिक)",
+    ownTitle: "अपने शब्दों में लिखें (वैकल्पिक)", ownHint: "अच्छा हो या बुरा, जो हुआ वही लिखें। कीबोर्ड का माइक दबाकर बोल भी सकते हैं।", detailsIntro: "जो सही हो उसे चुनें, ऊपर का रिव्यू अपने आप बदल जाएगा।", showDraft: "मेरा रिव्यू देखें",
+    draftTitle: "आपका रिव्यू", draftNote: "कृपया इसे बदलकर अपने असली अनुभव के अनुसार करें।",
+    another: "दूसरा रिव्यू बनाएँ", replaceEdits: "आपके किए बदलाव हट जाएँगे। नया रिव्यू बनाएँ?",
+    stale: "आपने जवाब बदले हैं। नए जवाबों के लिए “दूसरा रिव्यू बनाएँ” दबाएँ।",
+    steps: ["Google पर स्टार दोबारा चुनें", "खाली जगह को दबाकर रखें और Paste करें", "Post दबाएँ"],
+    profileStep: "Google पर Reviews खोलें और रिव्यू लिखने का विकल्प चुनें",
+    copyOpen: "कॉपी करें और Google खोलें", empty: "रिव्यू खाली है। पहले कुछ लिखें।",
+    copied: "रिव्यू कॉपी हो गया। Google पर स्टार चुनें, Paste करें और Post दबाएँ।",
+    blocked: "रिव्यू कॉपी हो गया, पर Google अपने आप नहीं खुला। नीचे का बटन दबाएँ।",
+    offline: "रिव्यू कॉपी हो गया, पर इंटरनेट नहीं है। इंटरनेट आने पर नीचे का बटन दबाएँ।",
+    manual: "अपने आप कॉपी नहीं हो सका। ऊपर रिव्यू को दबाकर रखें, Select all और फिर Copy चुनें। उसके बाद नीचे का बटन दबाएँ।",
+    openGoogle: "Google खोलें", openProfile: "लिंक नहीं खुला? Google पर दुकान की प्रोफ़ाइल खोलें"
+  },
+  hinglish: {
+    rateTitle: "Aapka experience kaisa raha?", ratings: ["Bahut kharab", "Kharab", "Theek-thaak", "Achha", "Bahut achha"], star: "star",
+    skip: "Isse chhodein aur seedha Google par likhein",
+    serviceTitle: "Aapne kaun si service li?", serviceHint: "Optional, zyada se zyada {n} chunein",
+    goodTitle: "Kya achha raha? (optional)",
+    ownTitle: "Apne shabdon mein likhein (optional)", ownHint: "Achha ho ya bura, jo hua wahi likhein. Keyboard ka mic dabakar bol bhi sakte hain.", detailsIntro: "Jo sahi ho use chunein, upar ka review apne aap badal jayega.", showDraft: "Mera review dekhein",
+    draftTitle: "Aapka review", draftNote: "Kripya ise badalkar apne asli experience ke hisaab se karein.",
+    another: "Doosra review banayein", replaceEdits: "Aapke kiye badlaav hat jayenge. Naya review banayein?",
+    stale: "Aapne jawab badle hain. Naye jawabon ke liye “Doosra review banayein” dabayein.",
+    steps: ["Google par stars dobara chunein", "Khaali box ko dabakar rakhein aur Paste karein", "Post dabayein"],
+    profileStep: "Google par Reviews kholein aur review likhne ka option chunein",
+    copyOpen: "Copy karein aur Google kholein", empty: "Review khaali hai. Pehle kuch likhein.",
+    copied: "Review copy ho gaya. Google par stars chunein, Paste karein aur Post dabayein.",
+    blocked: "Review copy ho gaya, par Google apne aap nahi khula. Neeche ka button dabayein.",
+    offline: "Review copy ho gaya, par internet nahi hai. Internet aane par neeche ka button dabayein.",
+    manual: "Apne aap copy nahi ho saka. Upar review ko dabakar rakhein, Select all aur phir Copy chunein. Uske baad neeche ka button dabayein.",
+    openGoogle: "Google kholein", openProfile: "Link nahi khula? Google par dukaan ki profile kholein"
+  },
+  en: {
+    rateTitle: "How was your experience?", ratings: ["Very poor", "Poor", "Okay", "Good", "Very good"], star: "star",
+    skip: "Skip and write directly on Google",
+    serviceTitle: "Which service did you use?", serviceHint: "Optional, choose up to {n}",
+    goodTitle: "What went well? (optional)",
+    ownTitle: "Write in your own words (optional)", ownHint: "Good or bad, say what happened. You can also speak using the mic on your keyboard.", detailsIntro: "Choose what is true for you and the review above will update.", showDraft: "See my review",
+    draftTitle: "Your review", draftNote: "Please edit this so it matches your real experience.",
+    another: "Create another version", replaceEdits: "Your edits will be lost. Create a new version?",
+    stale: "You changed your answers. Tap “Create another version” to use them.",
+    steps: ["Select the stars again on Google", "Press and hold the empty box, then paste", "Tap Post"],
+    profileStep: "On Google, open Reviews and choose to write a review",
+    copyOpen: "Copy and open Google", empty: "The review is empty. Please write something first.",
+    copied: "Review copied. On Google, select the stars, paste, and tap Post.",
+    blocked: "Review copied, but Google did not open. Tap the button below.",
+    offline: "Review copied, but you are offline. Tap the button below when you are connected.",
+    manual: "Automatic copy did not work. Press and hold the review above, choose Select all, then Copy. After that, tap the button below.",
+    openGoogle: "Open Google", openProfile: "Link not working? Open the shop's Google profile"
+  }
+};
+
+/* ===== DRAFT SENTENCES =====
+   {shop} {area} come from CONFIG. {x} is the list the customer selected. {e} is a word
+   for the star rating. Hindi and Hinglish lines avoid verb forms that assume the
+   customer's gender. Nothing here may claim a fact the customer did not select. */
+const DRAFT = {
+  hi: {
+    and: " और ", stop: "।",
+    e: [["काफ़ी खराब", "बहुत निराशाजनक"], ["अच्छा नहीं", "संतोषजनक नहीं"], ["ठीक-ठाक", "औसत"], ["अच्छा", "काफ़ी अच्छा"], ["बहुत अच्छा", "बहुत बढ़िया"]],
+    open: ["{shop} गए थे, अनुभव {e} रहा।", "{shop} में मेरा अनुभव {e} रहा।", "{area} के {shop} में मेरा अनुभव {e} रहा।", "कुल मिलाकर {shop} में मेरा अनुभव {e} रहा।"],
+    openFor: ["{x} के लिए {shop} गए थे, अनुभव {e} रहा।", "{x} के लिए {shop} जाना हुआ और अनुभव {e} रहा।", "{area} के {shop} में {x} के लिए मेरा अनुभव {e} रहा।", "मुझे {x} की ज़रूरत थी और {shop} में मेरा अनुभव {e} रहा।"],
+    service: ["मेरी विज़िट {x} के लिए थी।", "मुझे {x} की ज़रूरत थी।"],
+    high: {
+      open: ["मैं {shop} के अपने अनुभव से खुश हूँ।"],
+      good: ["{x} के मामले में अनुभव अच्छा रहा।", "मैं {x} से संतुष्ट हूँ।", "{x} को लेकर मुझे अच्छा लगा।"]
+    },
+    mid: {
+      open: ["{shop} का मेरा अनुभव न बहुत अच्छा रहा, न बहुत खराब।"],
+      good: ["{x} के मामले में अनुभव ठीक रहा।", "मैं {x} से संतुष्ट हूँ।"]
+    },
+    low: {
+      open: ["मैं {shop} के अपने अनुभव से संतुष्ट नहीं हूँ।", "{shop} में मुझे निराशा हुई।"],
+      good: ["हालाँकि, {x} को लेकर मुझे शिकायत नहीं है।", "वैसे {x} से मुझे दिक्कत नहीं हुई।"]
+    },
+    fromStars: {
+      high: { feel: ["यहाँ आकर अच्छा लगा।", "दुकान मुझे पसंद आई।", "मेरी तरफ़ से दुकान को अच्छी रेटिंग।"], close: ["धन्यवाद!", "पूरी टीम का धन्यवाद।"] },
+      mid: { feel: ["कुछ ख़ास नहीं लगा।", "मेरे हिसाब से बस ठीक है।"], close: ["और बेहतर हो सकता है।", "थोड़ा सुधार होना चाहिए।"] },
+      low: { feel: ["इससे बेहतर की उम्मीद थी।", "यहाँ आकर अच्छा नहीं लगा।"], close: ["काफ़ी सुधार की ज़रूरत है।", "उम्मीद है कि दुकान इस पर ध्यान देगी।"] }
+    }
+  },
+  hinglish: {
+    and: " aur ", stop: ".",
+    e: [["kaafi kharab", "bahut niraashajanak"], ["achha nahi", "khaas achha nahi"], ["theek-thaak", "average"], ["achha", "kaafi achha"], ["bahut achha", "bahut badhiya"]],
+    open: ["{shop} gaye the, experience {e} raha.", "{shop} mein mera experience {e} raha.", "{area} ke {shop} mein mera experience {e} raha.", "Kul milakar {shop} mein mera experience {e} raha."],
+    openFor: ["{x} ke liye {shop} gaye the, experience {e} raha.", "{x} ke liye {shop} jaana hua aur experience {e} raha.", "{area} ke {shop} mein {x} ke liye mera experience {e} raha.", "Mujhe {x} ki zaroorat thi aur {shop} mein mera experience {e} raha."],
+    service: ["Meri visit {x} ke liye thi.", "Mujhe {x} ki zaroorat thi."],
+    high: {
+      open: ["Main {shop} ke apne experience se khush hoon."],
+      good: ["{x} ke maamle mein experience achha raha.", "Main {x} se satisfied hoon.", "{x} ko lekar mujhe achha laga."]
+    },
+    mid: {
+      open: ["{shop} ka mera experience na bahut achha raha, na bahut kharab."],
+      good: ["{x} ke maamle mein experience theek raha.", "Main {x} se satisfied hoon."]
+    },
+    low: {
+      open: ["Main {shop} ke apne experience se satisfied nahi hoon.", "{shop} mein mujhe niraasha hui."],
+      good: ["Haalaanki, {x} ko lekar mujhe shikayat nahi hai.", "Waise {x} se mujhe dikkat nahi hui."]
+    },
+    fromStars: {
+      high: { feel: ["Yahan aakar achha laga.", "Dukaan mujhe pasand aayi.", "Meri taraf se dukaan ko achhi rating."], close: ["Thank you!", "Poori team ka dhanyavaad."] },
+      mid: { feel: ["Kuch khaas nahi laga.", "Mere hisaab se bas theek hai."], close: ["Aur behtar ho sakta hai.", "Thoda sudhaar hona chahiye."] },
+      low: { feel: ["Isse behtar ki ummeed thi.", "Yahan aakar achha nahi laga."], close: ["Kaafi sudhaar ki zaroorat hai.", "Ummeed hai ki dukaan is par dhyaan degi."] }
+    }
+  },
+  en: {
+    and: " and ", stop: ".",
+    e: [["very poor", "very disappointing"], ["not good", "disappointing"], ["okay", "average"], ["good", "pleasant"], ["very good", "excellent"]],
+    open: ["Went to {shop} and the experience was {e}.", "My experience at {shop} was {e}.", "My experience at {shop} in {area} was {e}.", "Overall, my experience at {shop} was {e}."],
+    openFor: ["Went to {shop} for {x} and the experience was {e}.", "I visited {shop} for {x}, and my experience was {e}.", "My visit to {shop} in {area} was for {x}, and the experience was {e}.", "I needed {x}, and my experience at {shop} was {e}."],
+    service: ["My visit was for {x}.", "I needed {x}."],
+    high: {
+      open: ["I am happy with my experience at {shop}."],
+      good: ["I was happy with the {x}.", "I really liked the {x}.", "For me, the good part was the {x}."]
+    },
+    mid: {
+      open: ["My experience at {shop} was neither very good nor very bad."],
+      good: ["I was satisfied with the {x}.", "I had a fair experience with the {x}."]
+    },
+    low: {
+      open: ["I was not satisfied with my experience at {shop}.", "I was disappointed with my visit to {shop}."],
+      good: ["To be fair, I had no complaint about the {x}.", "In fairness, I did not have a problem with the {x}."]
+    },
+    fromStars: {
+      high: { feel: ["I am glad I went there.", "I liked the shop.", "A good rating from my side."], close: ["Thank you!", "Thank you to the whole team."] },
+      mid: { feel: ["It was nothing special for me.", "For me, it was just fine."], close: ["It could be better.", "Some things need to improve."] },
+      low: { feel: ["I expected better.", "I did not leave happy."], close: ["It needs a lot of improvement.", "I hope the shop takes note of this."] }
+    }
+  }
+};
+
+/* ===== HELPERS ===== */
+const $ = (id) => document.getElementById(id);
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+const state = { language: CONFIG.defaultLanguage in TEXT ? CONFIG.defaultLanguage : "hi", rating: 0, edited: false, recent: [] };
+const t = () => TEXT[state.language];
+
+function isGoogleLink(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.pathname.length > 1 &&
+      /^(g\.page|maps\.app\.goo\.gl|((www|search|maps)\.)?google\.(com|co\.in))$/.test(url.hostname);
+  } catch (error) {
+    return false;
+  }
+}
+
+const profileUrl = isGoogleLink(CONFIG.profileLink) ? CONFIG.profileLink :
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.shop.en + ", " + CONFIG.address);
+const hasDirectLink = isGoogleLink(CONFIG.reviewLink);
+const reviewUrl = hasDirectLink ? CONFIG.reviewLink : profileUrl;
+
+/* ===== BUILD THE PAGE ===== */
+function addOption(parent, type, name, value) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  const face = document.createElement("span");
+  label.className = "option";
+  Object.assign(input, { type, name, value });
+  label.append(input, face);
+  parent.append(label);
+  return { label, input, face };
+}
+
+const stars = [1, 2, 3, 4, 5].map((value) => {
+  const star = addOption($("stars"), "radio", "rating", value);
+  star.face.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>';
+  star.input.addEventListener("change", () => {
+    state.rating = value;
+    $("details").hidden = false;
+    showRating();
+    answersChanged();
+  });
+  return star;
+});
+
+function buildChips(name, items) {
+  return items.map((item, index) => {
+    const chip = addOption($(name), "checkbox", name, index);
+    chip.item = item;
+    chip.input.addEventListener("change", () => {
+      limitServices();
+      answersChanged();
+    });
+    return chip;
+  });
+}
+
+const chips = {};
+chips.services = buildChips("services", CONFIG.services);
+chips.good = buildChips("good", CONFIG.aspects);
+
+function limitServices() {
+  const full = chips.services.filter((chip) => chip.input.checked).length >= CONFIG.maxServices;
+  chips.services.forEach((chip) => { chip.input.disabled = full && !chip.input.checked; });
+}
+
+function showRating() {
+  stars.forEach((star, index) => {
+    star.label.classList.toggle("on", index < state.rating);
+    star.input.setAttribute("aria-label", `${index + 1} ${t().star}, ${t().ratings[index]}`);
+  });
+  $("rating-word").textContent = state.rating ? t().ratings[state.rating - 1] : "";
+}
+
+function showLanguage() {
+  document.documentElement.lang = state.language === "hinglish" ? "hi-Latn" : state.language;
+  document.querySelectorAll("[data-t]").forEach((element) => {
+    element.textContent = t()[element.dataset.t].replace("{n}", CONFIG.maxServices);
+  });
+  Object.values(chips).flat().forEach((chip) => { chip.face.textContent = chip.item[state.language][0]; });
+  const steps = hasDirectLink ? t().steps : [t().profileStep, ...t().steps];
+  $("steps").replaceChildren(...steps.map((step) => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    return item;
+  }));
+  $("hours").textContent = CONFIG.hours[state.language];
+  $("copy-error").textContent = "";
+  showRating();
+}
+
+/* ===== CREATE THE DRAFT ===== */
+function readAnswers() {
+  const selected = (name) => chips[name].filter((chip) => chip.input.checked).map((chip) => chip.item[state.language][1]);
+  const sentences = (name, form) => chips[name].filter((chip) => chip.input.checked).map((chip) => chip.item[state.language][form]);
+  const own = $("own-words").value.replace(/\s+/g, " ").trim();
+  return {
+    services: selected("services"), good: selected("good"), goodSentences: sentences("good", 2),
+    own: /[\p{L}\p{N}]/u.test(own) ? own : ""
+  };
+}
+
+function composeDraft(answers) {
+  const words = DRAFT[state.language];
+  const mood = state.rating >= 4 ? "high" : state.rating === 3 ? "mid" : "low";
+  const tone = words[mood];
+  const join = (list) => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + words.and + list[list.length - 1];
+  const fill = (template, list = []) => {
+    const values = { shop: CONFIG.shop[state.language], area: CONFIG.area[state.language], e: pick(words.e[state.rating - 1]), x: join(list) };
+    const sentence = template.replace(/\{(\w+)\}/g, (match, key) => values[key]);
+    return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+  };
+
+  // Mention the area at most once, including when the customer typed it.
+  const areaUsed = Object.values(CONFIG.area).some((area) => answers.own.toLowerCase().includes(area.toLowerCase()));
+  const usable = (list) => list.filter((template) => !(areaUsed && template.includes("{area}")));
+
+  const parts = {};
+  const ownCount = answers.own ? answers.own.split(/[.!?।]+(?:\s|$)/).filter(Boolean).length : 0;
+  let count = 1 + ownCount + (answers.good.length ? 1 : 0);
+
+  if (answers.services.length && count > 1 && (count >= 4 || Math.random() < 0.6)) {
+    parts.open = fill(pick(usable(words.openFor)), answers.services);
+  } else {
+    parts.open = fill(pick(usable(words.open.concat(tone.open))));
+    if (answers.services.length) {
+      parts.service = fill(pick(words.service), answers.services);
+      count += 1;
+    }
+  }
+  // Up to three points read better as everyday sentences; longer lists use the {x} templates.
+  const everyday = (list) => list.length <= 3 && Math.random() < 0.8;
+  if (answers.good.length) {
+    // Low ratings keep the muted wording so the draft never sounds positive.
+    parts.good = mood !== "low" && everyday(answers.good) ?
+      fill("{x}" + words.stop, answers.goodSentences) : fill(pick(tone.good), answers.good);
+  }
+  if (answers.own) parts.own = /[.!?।…]$/.test(answers.own) ? answers.own : answers.own + words.stop;
+  // Bring short drafts up to 3-4 sentences with lines that only reflect the star rating.
+  const fromStars = words.fromStars[mood];
+  const addBoth = count === 1 || (count === 2 && Math.random() < 0.6);
+  const addOne = count === 2 || (count === 3 && Math.random() < 0.6);
+  const feelFirst = Math.random() < 0.5;
+  if (addBoth || (addOne && feelFirst)) parts.feel = pick(fromStars.feel);
+  if (addBoth || (addOne && !feelFirst)) parts.close = pick(fromStars.close);
+
+  const orders = [["open", "service", "good", "own"], ["service", "open", "own", "good"], ["open", "service", "own", "good"]];
+  return pick(orders).concat("feel", "close").map((key) => parts[key]).filter(Boolean).join(" ");
+}
+
+function writeDraft() {
+  const answers = readAnswers();
+  let draft = composeDraft(answers);
+  for (let tries = 0; state.recent.includes(draft) && tries < 30; tries += 1) draft = composeDraft(answers);
+  state.recent = [draft, ...state.recent].slice(0, 4);
+  state.edited = false;
+  $("draft").value = draft;
+  $("stale-note").textContent = "";
+  $("copy-error").textContent = "";
+  $("result").hidden = true;
+  $("draft-card").hidden = false;
+}
+
+// The first star tap creates a draft from the rating alone; each later answer updates it.
+// Keep the draft in step with the answers, but never overwrite the customer's edits.
+function answersChanged() {
+  if (!state.rating) return;
+  if (state.edited) $("stale-note").textContent = t().stale;
+  else writeDraft();
+}
+
+/* ===== COPY AND OPEN GOOGLE ===== */
+async function copyText(field) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      const timeout = new Promise((resolve, reject) => setTimeout(reject, 1500));
+      await Promise.race([navigator.clipboard.writeText(field.value), timeout]);
+      return true;
+    } catch (error) { /* Permission denied: try the older method. */ }
+  }
+  field.focus();
+  field.setSelectionRange(0, field.value.length);
+  try {
+    return document.execCommand("copy");
+  } catch (error) {
+    return false;
+  }
+}
+
+function showResult(message) {
+  $("result-text").textContent = t()[message];
+  $("result").hidden = false;
+  $("result").scrollIntoView({ block: "nearest" });
+}
+
+async function copyAndOpen() {
+  const field = $("draft");
+  $("copy-error").textContent = field.value.trim() ? "" : t().empty;
+  if (!field.value.trim()) return;
+  if (!(await copyText(field))) return showResult("manual");
+  if (navigator.onLine === false) return showResult("offline");
+  // Do not pass "noopener" here: it makes window.open return null even on success.
+  const opened = window.open(reviewUrl, "_blank");
+  if (opened) opened.opener = null;
+  showResult(opened ? "copied" : "blocked");
+}
+
+/* ===== START ===== */
+$("shop-hi").textContent = CONFIG.shop.hi;
+$("shop-en").textContent = CONFIG.shop.en;
+$("address").textContent = CONFIG.address;
+$("phone").textContent = CONFIG.phone;
+$("phone").href = "tel:+91" + CONFIG.phone;
+$("instagram").href = CONFIG.instagram;
+$("skip-link").href = $("open-link").href = reviewUrl;
+$("profile-link").href = profileUrl;
+$("profile-link").hidden = !hasDirectLink;
+
+document.querySelectorAll("[name=language]").forEach((input) => {
+  input.checked = input.value === state.language;
+  input.addEventListener("change", () => {
+    state.language = input.value;
+    showLanguage();
+    $("result").hidden = true;
+    answersChanged();
+  });
+});
+$("own-words").addEventListener("change", answersChanged);
+$("details").addEventListener("submit", (event) => {
+  event.preventDefault();
+  $("draft-title").focus({ preventScroll: true });
+  $("draft-card").scrollIntoView({ block: "start" });
+});
+$("draft").addEventListener("input", () => { state.edited = true; });
+$("another").addEventListener("click", () => {
+  if (state.edited && $("draft").value.trim() && !window.confirm(t().replaceEdits)) return;
+  writeDraft();
+});
+$("copy-open").addEventListener("click", copyAndOpen);
+showLanguage();
+</script>
+</body>
+</html>
